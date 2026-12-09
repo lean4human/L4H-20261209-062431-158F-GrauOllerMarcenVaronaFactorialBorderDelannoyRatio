@@ -24,6 +24,30 @@
           "value": "该极限表明，用边界阶乘之比 $n+1$ 近似相邻对角项之比时，尽管比值本身无界增长，两者之差仍趋于零。"
         }
       },
+      "review": {
+        "boundary_cases": "The origin is 0!=1. The other points on both axes return the factorial of their nonzero coordinate. Whenever either interior coordinate is one, the recursive calls reaching an axis use those values.",
+        "correspondence": {
+          "conclusion": "The real consecutive diagonal ratio minus n+1 converges to zero as n tends to infinity through natural indices.",
+          "correspondence": "The frozen recursion agrees with the source at the origin, on both axes, and at each positive coordinate pair. The Tendsto expression uses the same consecutive diagonals and the exact difference specified by the paper's definition of ≈.",
+          "definitions": "The two zero-coordinate branches give the stated factorial axes. The successor-successor branch gives the three predecessors from equation (3) at unit weights.",
+          "hypotheses": "The domain is the nonnegative integer grid with both boundaries equal to the natural factorial and all three recurrence coefficients fixed to one.",
+          "reviewer": "site-review--3ZXxlwwD9HySLv1bxz30-CqcSJsW5VuFffm_JPeZNM",
+          "scope": "The source and target concern the A346374 factorial boundary. Section 6 separately proposes the A346385 self-power boundary with shift e(n+1/2) and discusses signed parameters and growth conditions on general boundaries.",
+          "source_statement": "José María Grau, Antonio M. Oller-Marcén, and Juan Luis Varona explicitly conjecture the consecutive diagonal ratio approximation for OEIS A346374 on page 18 of arXiv:2501.09726v2."
+        },
+        "dependencies": "The target imports Mathlib real topology and factorial arithmetic. The proof adapter additionally uses the fixed upstream factorial result after identifying the two recurrences by double induction.",
+        "domains": "Both coordinates range over ℕ, every array entry is natural by the unit-weight recurrence, and the quotient and limit are taken in ℝ along natural atTop.",
+        "evidence": {
+          "audit_sha256": "367fb643a6651451bc71c2a819440c59021618c01e517cd82c2e5ee338720295",
+          "owner_pull_request": 1,
+          "proposal_sha256": "628e7293b18c0faa366d7fb121bc6a8ce674a349f7252743e9958cf12b78443c"
+        },
+        "nonvacuity": "The factorial axes are positive, and induction through the interior recurrence proves positivity throughout the grid. Thus the real quotient is defined with a nonzero denominator for every natural index.",
+        "preparer": "site-publication-8aad84e1ef4ce05df248eff78160048751fe1125",
+        "reviewer": "site-review--3ZXxlwwD9HySLv1bxz30-CqcSJsW5VuFffm_JPeZNM",
+        "source_sha256": "821f5dcaffd7048a4233f14d630cddc1d92716e679f0a0a4eb331808c545ee0b",
+        "target_digest": "21bd3a42590311fa38a8ac9daf64f186374e9a8c22cb15fbba157178c0c04b81"
+      },
       "source": {
         "authors": [
           "José María Grau",
@@ -36,7 +60,7 @@
         "revision": "8aad84e1ef4ce05df248eff78160048751fe1125",
         "sha256": "821f5dcaffd7048a4233f14d630cddc1d92716e679f0a0a4eb331808c545ee0b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "21bd3a42590311fa38a8ac9daf64f186374e9a8c22cb15fbba157178c0c04b81"
     }
   }
