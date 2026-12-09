@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-062431-158F-GrauOllerMarcenVaronaFactorialBorderDelannoyRatio",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $f_{m,n}$ be the Delannoy array with all three recurrence weights equal to $1$ and factorial values on both axes. Prove that\n$$\\lim_{n\\to\\infty}\\left(\\frac{f_{n+1,n+1}}{f_{n,n}}-(n+1)\\right)=0.$$",
+          "title": "Grau–Oller-Marcén–Varona factorial-border Delannoy ratio conjecture",
+          "value": "The limit shows that replacing the consecutive diagonal ratio by the factorial boundary ratio $n+1$ introduces an error tending to zero, even as the ratios themselves grow without bound."
+        },
+        "zh": {
+          "statement": "设 $f_{m,n}$ 为三个递推权重均为 $1$、两条坐标轴均取阶乘边界值的 Delannoy 数阵。证明\n$$\\lim_{n\\to\\infty}\\left(\\frac{f_{n+1,n+1}}{f_{n,n}}-(n+1)\\right)=0.$$",
+          "title": "Grau、Oller-Marcén 与 Varona 的阶乘边界 Delannoy 数对角项比值猜想",
+          "value": "该极限表明，用边界阶乘之比 $n+1$ 近似相邻对角项之比时，尽管比值本身无界增长，两者之差仍趋于零。"
+        }
+      },
+      "source": {
+        "authors": [
+          "José María Grau",
+          "Antonio M. Oller-Marcén",
+          "Juan Luis Varona"
+        ],
+        "locator": "Section 6 (“Further work”), p. 18, final paragraph before the references, from the factorial boundary conditions through the definition of ≈ (“aₙ − bₙ → 0 when n → ∞”). The array’s interior recurrence is equation (3).",
+        "path": "README.md",
+        "prior_credit": "Grau, Oller-Marcén, and Varona proposed the factorial-border limit. The TrureTuring project proves the full additive-error limit in D5.S3.Combinatorics.Delannoy.GrauOllerMarcenVaronaFactorialBorderGrowth.result at commit 837f9c718ae0607cf45876459311ba4677717d22.",
+        "revision": "8aad84e1ef4ce05df248eff78160048751fe1125",
+        "sha256": "821f5dcaffd7048a4233f14d630cddc1d92716e679f0a0a4eb331808c545ee0b"
+      },
+      "state": "preparing",
+      "target_digest": "21bd3a42590311fa38a8ac9daf64f186374e9a8c22cb15fbba157178c0c04b81"
+    }
+  }
 }
