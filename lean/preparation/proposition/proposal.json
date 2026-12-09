@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For all $m,n\\in\\{0,1,2,\\ldots\\}$, the boundary values are $f_{m,0}=m!$ and $f_{0,n}=n!$, with $f_{0,0}=0!=1$.",
+      "id": "factorial-boundaries",
+      "lean_fragment": "def factorialBorderDelannoy : ℕ → ℕ → ℕ\n  | 0, n => n.factorial\n  | m + 1, 0 => (m + 1).factorial",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $m,n\\ge 1$ the recurrence is\n$$f_{m,n}=f_{m-1,n}+f_{m,n-1}+f_{m-1,n-1}.$$",
+      "id": "unit-weight-interior",
+      "lean_fragment": "  | m + 1, n + 1 =>\n    factorialBorderDelannoy m (n + 1) +\n      factorialBorderDelannoy (m + 1) n + factorialBorderDelannoy m n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\lim_{n\\to\\infty}\\left(\\frac{f_{n+1,n+1}}{f_{n,n}}-(n+1)\\right)=0.$$",
+      "id": "real-consecutive-diagonal-ratio",
+      "lean_fragment": "(factorialBorderDelannoy (n + 1) (n + 1) : ℝ) /\n        (factorialBorderDelannoy n n : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $f_{m,n}$ be the Delannoy array with all three recurrence weights equal to $1$ and factorial values on both axes. Prove that\n$$\\lim_{n\\to\\infty}\\left(\\frac{f_{n+1,n+1}}{f_{n,n}}-(n+1)\\right)=0.$$",
+      "id": "additive-error-limit",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  Tendsto\n    (fun n : ℕ =>\n      (factorialBorderDelannoy (n + 1) (n + 1) : ℝ) /\n        (factorialBorderDelannoy n n : ℝ) - ((n : ℝ) + 1))\n    atTop (𝓝 0)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8aad84e1ef4ce05df248eff78160048751fe1125",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition encodes the array by a natural-number recurrence with the two factorial axes and states convergence of the real diagonal-ratio error to zero. The independently checked proof identifies the two arrays by induction and applies the cited result.",
+      "credit": "José María Grau, Antonio M. Oller-Marcén, and Juan Luis Varona pose the A346374 conjecture in Section 6 of arXiv:2501.09726v2. TrureTuring proves its full additive limit in FactorialBorderGrowth.result at commit 837f9c718ae0607cf45876459311ba4677717d22.",
+      "motivation": "Section 6 asks how the diagonal behaves when the exponential axis data studied earlier are replaced by rapidly growing factorial data. The consecutive ratio grows on the scale of n+1, and the conjecture asks whether the additive error tends to zero.",
+      "statement": "Let $f_{m,n}$ be the Delannoy array with all three recurrence weights equal to $1$ and factorial values on both axes. Prove that\n$$\\lim_{n\\to\\infty}\\left(\\frac{f_{n+1,n+1}}{f_{n,n}}-(n+1)\\right)=0.$$",
+      "title": "Grau–Oller-Marcén–Varona factorial-border Delannoy ratio conjecture"
+    },
+    "zh": {
+      "contribution": "Lean 用自然数递推固定两个阶乘边界上的 Delannoy 数阵，并表述相邻对角项实数比值的误差极限。独立核验的证明通过归纳识别两个数阵，再调用固定的上游定理。",
+      "credit": "José María Grau、Antonio M. Oller-Marcén 与 Juan Luis Varona 在 arXiv:2501.09726v2 第 6 节提出 A346374 猜想。TrureTuring 在固定提交 837f9c718ae0607cf45876459311ba4677717d22 的 FactorialBorderGrowth.result 中证明了该加性误差极限。",
+      "motivation": "论文第 6 节把前文的指数边界改为增长更快的阶乘边界，考察对角序列。相邻对角项比值以 n+1 为基准，猜想要求两者的差趋于零。",
+      "statement": "设 $f_{m,n}$ 为三个递推权重均为 $1$、两条坐标轴均取阶乘边界值的 Delannoy 数阵。证明\n$$\\lim_{n\\to\\infty}\\left(\\frac{f_{n+1,n+1}}{f_{n,n}}-(n+1)\\right)=0.$$",
+      "title": "Grau、Oller-Marcén 与 Varona 的阶乘边界 Delannoy 数对角项比值猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-062431-158F-GrauOllerMarcenVaronaFactorialBorderDelannoyRatio",
+  "review_scope": {
+    "boundary_cases": "The origin is 0!=1. The other points on both axes return the factorial of their nonzero coordinate. Whenever either interior coordinate is one, the recursive calls reaching an axis use those values.",
+    "correspondence": {
+      "conclusion": "The real consecutive diagonal ratio minus n+1 converges to zero as n tends to infinity through natural indices.",
+      "correspondence": "The frozen recursion agrees with the source at the origin, on both axes, and at each positive coordinate pair. The Tendsto expression uses the same consecutive diagonals and the exact difference specified by the paper's definition of ≈.",
+      "definitions": "The two zero-coordinate branches give the stated factorial axes. The successor-successor branch gives the three predecessors from equation (3) at unit weights.",
+      "hypotheses": "The domain is the nonnegative integer grid with both boundaries equal to the natural factorial and all three recurrence coefficients fixed to one.",
+      "reviewer": "site-review--3ZXxlwwD9HySLv1bxz30-CqcSJsW5VuFffm_JPeZNM",
+      "scope": "The source and target concern the A346374 factorial boundary. Section 6 separately proposes the A346385 self-power boundary with shift e(n+1/2) and discusses signed parameters and growth conditions on general boundaries.",
+      "source_statement": "José María Grau, Antonio M. Oller-Marcén, and Juan Luis Varona explicitly conjecture the consecutive diagonal ratio approximation for OEIS A346374 on page 18 of arXiv:2501.09726v2."
+    },
+    "dependencies": "The target imports Mathlib real topology and factorial arithmetic. The proof adapter additionally uses the fixed upstream factorial result after identifying the two recurrences by double induction.",
+    "domains": "Both coordinates range over ℕ, every array entry is natural by the unit-weight recurrence, and the quotient and limit are taken in ℝ along natural atTop.",
+    "nonvacuity": "The factorial axes are positive, and induction through the interior recurrence proves positivity throughout the grid. Thus the real quotient is defined with a nonzero denominator for every natural index.",
+    "preparer": "site-publication-8aad84e1ef4ce05df248eff78160048751fe1125",
+    "reviewer": "site-review--3ZXxlwwD9HySLv1bxz30-CqcSJsW5VuFffm_JPeZNM",
+    "source_sha256": "821f5dcaffd7048a4233f14d630cddc1d92716e679f0a0a4eb331808c545ee0b",
+    "target_digest": "21bd3a42590311fa38a8ac9daf64f186374e9a8c22cb15fbba157178c0c04b81"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "José María Grau",
+      "Antonio M. Oller-Marcén",
+      "Juan Luis Varona"
+    ],
+    "locator": "Section 6 (“Further work”), p. 18, final paragraph before the references, from the factorial boundary conditions through the definition of ≈ (“aₙ − bₙ → 0 when n → ∞”). The array’s interior recurrence is equation (3).",
+    "path": "README.md",
+    "prior_credit": "Grau, Oller-Marcén, and Varona proposed the factorial-border limit. The TrureTuring project proves the full additive-error limit in D5.S3.Combinatorics.Delannoy.GrauOllerMarcenVaronaFactorialBorderGrowth.result at commit 837f9c718ae0607cf45876459311ba4677717d22.",
+    "revision": "8aad84e1ef4ce05df248eff78160048751fe1125",
+    "sha256": "821f5dcaffd7048a4233f14d630cddc1d92716e679f0a0a4eb331808c545ee0b"
+  },
+  "source_digest": "821f5dcaffd7048a4233f14d630cddc1d92716e679f0a0a4eb331808c545ee0b",
+  "sources": {
+    "README.md": {
+      "sha256": "821f5dcaffd7048a4233f14d630cddc1d92716e679f0a0a4eb331808c545ee0b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Topology.Instances.Real.Lemmas\nimport Mathlib.Data.Nat.Factorial.Basic\n\n/-- The Delannoy recurrence with unit weights and factorial values on both axes. -/\ndef factorialBorderDelannoy : ℕ → ℕ → ℕ\n  | 0, n => n.factorial\n  | m + 1, 0 => (m + 1).factorial\n  | m + 1, n + 1 =>\n    factorialBorderDelannoy m (n + 1) +\n      factorialBorderDelannoy (m + 1) n + factorialBorderDelannoy m n\n\nopen Filter Topology\n\ndef wishpool_target_prop : Prop :=\n  Tendsto\n    (fun n : ℕ =>\n      (factorialBorderDelannoy (n + 1) (n + 1) : ℝ) /\n        (factorialBorderDelannoy n n : ℝ) - ((n : ℝ) + 1))\n    atTop (𝓝 0)\n",
+    "state": "preparing",
+    "target_digest": "21bd3a42590311fa38a8ac9daf64f186374e9a8c22cb15fbba157178c0c04b81"
+  },
+  "target_id": "proposition"
+}

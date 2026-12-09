@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At (0,0) the first branch returns 0!=1. Both axes prescribe this same value, so the origin agrees with both boundary formulas.",
+      "clause": "factorial-boundaries",
+      "conclusion": "The two branches give precisely f(0,n)=n! and f(m,0)=m! from the factorial instance in Section 6.",
+      "definitions": "The branch with first coordinate zero returns n.factorial. The branch with second coordinate zero and first coordinate m+1 returns (m+1).factorial.",
+      "dependencies": "Mathlib supplies Nat.factorial and its positivity. Arithmetic on the axes is natural arithmetic, with the real coercions occurring in the target ratio.",
+      "hypotheses": "The prescribed factorial values on both axes are built into the array. Each factorial is evaluated at the axis index itself.",
+      "nonvacuity": "Natural factorial is positive at each index, and the recursive definition provides an array realizing the prescribed axes.",
+      "quantifiers": "Section 6 on page 18 prescribes the two axis values at each nonnegative integer n. Lean uses ℕ for each index and a natural-valued array.",
+      "scope_and_credit": "The two factorial axes are those specified by Grau, Oller-Marcén, and Varona for A346374 on page 18. The A346385 companion prescribes n^n.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m=0 or n=0 in the successor branch the predecessors may lie on an axis. The separate factorial branches supply those predecessor values, including f(0,0)=1.",
+      "clause": "unit-weight-interior",
+      "conclusion": "At positive coordinates this branch computes the sum in equation (3) for the weights stated in the A346374 conjecture.",
+      "definitions": "The three summands at (m+1,n+1) use (m,n+1), (m+1,n), and (m,n), the horizontal, vertical, and diagonal predecessors.",
+      "dependencies": "Lean elaborates the recursive equations over ℕ. The three summands use natural addition, which agrees with addition after coercing the entries to ℝ.",
+      "hypotheses": "The last paragraph of Section 6 specifies α=β=γ=1. Each corresponding summand in equation (3) therefore occurs once as an unscaled natural entry.",
+      "nonvacuity": "Induction on the sum of the two coordinates gives uniqueness because each predecessor has a smaller sum. Positivity propagates from the factorial axes through sums.",
+      "quantifiers": "The successor-successor branch ranges over m+1,n+1 for all m,n in ℕ. These are precisely the pairs of strictly positive indices in equation (3).",
+      "scope_and_credit": "This is the interior part of equation (3) in the same paper specialized to the announced unit weights. Section 6 also discusses signed weights as a separate direction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n=0 the denominator equals 0!=1 and the numerator equals 1!+1!+0!=3. This extends the sequence to the origin with the same formula.",
+      "clause": "real-consecutive-diagonal-ratio",
+      "conclusion": "The resulting function gives the real quotient f(n+1,n+1)/f(n,n) that appears in the authors' conjecture on page 18.",
+      "definitions": "The numerator selects the diagonal entry (n+1,n+1) and the denominator selects (n,n). Each is coerced to ℝ before division.",
+      "dependencies": "The target uses the standard coercion from ℕ to ℝ and real division. Positivity follows directly from the array definition, without an extra assumption.",
+      "hypotheses": "The quotient uses the array determined by the unit-weight recurrence and the two factorial boundaries from the A346374 passage.",
+      "nonvacuity": "Induction using positive factorial values and addition gives f(m,n)>0 everywhere, so every real denominator is nonzero and ordinary division applies.",
+      "quantifiers": "The paper compares consecutive diagonal entries indexed by n. Lean constructs a real-valued sequence on every n : ℕ.",
+      "scope_and_credit": "The selected sequence is OEIS A346374, which the three authors cite in Section 6 for this factorial case. Their companion sequence is A346385.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The error sequence includes n=0, where it equals 2. Convergence along atTop depends on its natural-index tails and incorporates every sufficiently large index.",
+      "clause": "additive-error-limit",
+      "conclusion": "The source defines aₙ≈bₙ to mean aₙ−bₙ→0. Tendsto of the displayed difference from atTop to 𝓝 0 states exactly that additive convergence.",
+      "definitions": "The error subtracts (n : ℝ)+1 from the real quotient. This is the n+1 in the factorial conjecture and also the exact boundary ratio (n+1)!/n!.",
+      "dependencies": "Mathlib provides real topology and Filter.Tendsto for the statement. The later independent proof adapter imports the fixed TrureTuring theorem, and the target itself uses Mathlib.",
+      "hypotheses": "Both factorial axes and the three unit coefficients are fixed by definition. Section 6 asks this limit for that specific array with no further hypotheses.",
+      "nonvacuity": "The diagonal denominator is positive for every n and natural atTop is nontrivial. The asserted limit gives a condition on a well-defined sequence.",
+      "quantifiers": "The variable n is a natural number tending to infinity, implemented by Filter.atTop on ℕ. The destination is the real neighborhood filter at zero.",
+      "scope_and_credit": "Grau, Oller-Marcén, and Varona conjecture the additive limit in arXiv v2. TrureTuring proves it in the fixed FactorialBorderGrowth.result. The adjacent n^n conjecture has its own shift e(n+1/2).",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "628e7293b18c0faa366d7fb121bc6a8ce674a349f7252743e9958cf12b78443c",
+  "repository": "lean4human/L4H-20261209-062431-158F-GrauOllerMarcenVaronaFactorialBorderDelannoyRatio",
+  "reviewer_operation": "site-review--3ZXxlwwD9HySLv1bxz30-CqcSJsW5VuFffm_JPeZNM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The final paragraph before the references on page 18 of arXiv:2501.09726v2 fixes both factorial axes, all unit weights and the comparison with n+1 for A346374. Its explicit definition of ≈ requires the real difference to tend to zero. Equation (3) supplies the three interior predecessors. The four clauses cover the origin and both axes, every strictly positive pair, both terms of the real quotient, and the exact additive limit through ℕ. The same paragraph's self-power boundary belongs to A346385 and changes both the array and the comparison term. The source labels the factorial statement as a conjecture, and the fixed TrureTuring result supplies its subsequent formal proof.",
+  "source_digest": "821f5dcaffd7048a4233f14d630cddc1d92716e679f0a0a4eb331808c545ee0b",
+  "target_id": "proposition"
+}
